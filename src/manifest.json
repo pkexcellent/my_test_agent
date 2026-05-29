@@ -1,0 +1,25 @@
+{
+  "name": "skills-test-agent-framework",
+  "description": "Agent workflow manifest with Atlassian, private GitHub, and local git fallback skills.",
+  "workflows": [
+    "daily-code-review",
+    "issue-analysis"
+  ],
+  "skills": [
+    "wiki-read",
+    "jira-read",
+    "github-private-read",
+    "local-git-read"
+  ],
+  "dataSourcePriority": [
+    "wiki-direct-api",
+    "jira-direct-api",
+    "github-direct-api",
+    "local-git-fallback"
+  ],
+  "placeholders": {
+    "skillsDirectory": "skills/",
+    "promptsDirectory": "prompts/",
+    "mcpDirectory": "mcp/"
+  }
+}

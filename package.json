@@ -1,0 +1,11 @@
+{
+  "name": "skills-test-agent-framework",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A starter framework for a skills- and MCP-enabled agent workflow for code review and issue analysis.",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "validate": "python3 scripts/validate.py"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "servers": [
+    {
+      "name": "bridge-router",
+      "type": "command",
+      "command": "python3",
+      "args": ["./mcp/bridge-router.py"],
+      "notes": "Unified command bridge that routes Atlassian/GitHub requests and applies local-git fallback when needed.",
+      "tools": ["wiki_search", "wiki_page", "jira_issue", "jira_jql", "github_repo", "github_prs", "github_file", "local_git_commits", "local_git_show", "local_git_file"]
+    },
+    {
+      "name": "wiki-direct-api",
+      "type": "command",
+      "command": "python3",
+      "args": ["./scripts/fetch-wiki.py"],
+      "notes": "Dedicated Confluence wiki reader with independent auth settings.",
+      "tools": ["wiki_search", "wiki_page"]
+    },
+    {
+      "name": "jira-direct-api",
+      "type": "command",
+      "command": "python3",
+      "args": ["./scripts/fetch-jira.py"],
+      "notes": "Dedicated Jira reader with independent auth settings.",
+      "tools": ["jira_issue", "jira_jql"]
+    },
+    {
+      "name": "github-direct-api",
+      "type": "command",
+      "command": "python3",
+      "args": ["./scripts/fetch-github.py"],
+      "notes": "Token-based direct API reader for private GitHub and GitHub Enterprise.",
+      "tools": ["github_repo", "github_prs", "github_file"]
+    },
+    {
+      "name": "router-with-fallback",
+      "type": "command",
+      "command": "python3",
+      "args": ["./scripts/data-router.py"],
+      "notes": "Remote-first data routing with local git fallback for GitHub file and PR reads.",
+      "tools": ["wiki_search", "jira_issue", "jira_jql", "github_repo", "github_prs", "github_file"]
+    },
+    {
+      "name": "local-git-fallback",
+      "type": "command",
+      "command": "python3",
+      "args": ["./scripts/read-local-git.py"],
+      "notes": "Offline local git reader used when remote API reads are unavailable.",
+      "tools": ["local_git_commits", "local_git_show", "local_git_file"]
+    }
+  ]
+}
